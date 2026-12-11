@@ -1,0 +1,162 @@
+/* Meal Planner: Cream + Orange */
+.mp-page {
+  background: linear-gradient(180deg, #FDF6E4 0%, #FFEDD5 100%);
+}
+
+.mp-wave-band {
+  background: linear-gradient(125deg, #9A3412 0%, #EA580C 58%, #FB923C 100%);
+}
+
+.mp-wave-band::after {
+  background: #FDF6E4;
+}
+
+.mp-week-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--green-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.mp-days-strip {
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+}
+
+.mp-day-btn {
+  padding: 10px 8px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.86rem;
+  transition: all 0.2s ease;
+}
+
+.mp-day-btn.active {
+  background: linear-gradient(90deg, #F97316 0%, #EA580C 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(234, 88, 12, 0.28);
+}
+
+.mp-main-split {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 20px;
+  align-items: start;
+}
+
+.mp-slots-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.mp-slot-card {
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 11px;
+  border-radius: 24px;
+  background: #FFFDF8;
+  border: 1px solid #FED7AA;
+}
+
+.mp-slot-card.target {
+  border: 2px solid #EA580C;
+}
+
+.mp-slot-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #7C2D12;
+}
+
+.mp-round-photo {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #FFEDD5;
+  box-shadow: var(--shadow-sm);
+}
+
+.mp-slot-items {
+  width: 100%;
+  display: grid;
+  gap: 7px;
+}
+
+.mp-slot-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: var(--bg-cream);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.mp-daily-panel {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mp-picker-panel {
+  margin-top: 22px;
+  padding: 24px;
+}
+
+.mp-picker-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.mp-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 1100px) {
+  .mp-main-split {
+    grid-template-columns: 1fr;
+  }
+  .mp-slots-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .mp-slots-4 {
+    grid-template-columns: 1fr;
+  }
+  .mp-days-strip {
+    grid-template-columns: repeat(4, 1fr);
+    border-radius: 22px;
+  }
+}

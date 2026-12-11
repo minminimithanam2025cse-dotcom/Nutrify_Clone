@@ -1,0 +1,113 @@
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(4deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(7px, -11px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes orbitFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(8px, -10px, 0) scale(1.04);
+  }
+  66% {
+    transform: translate3d(-6px, 6px, 0) scale(0.98);
+  }
+}
+
+@keyframes swayLeaf {
+  0%, 100% {
+    transform: rotate(-5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-6px);
+  }
+}
+
+@keyframes waterWave {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes dropletBob {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+.anim-float-slow {
+  animation: floatSlow 5.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-float-gentle {
+  animation: floatGentle 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-orbit-float {
+  animation: orbitFloat 6.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-sway-leaf {
+  animation: swayLeaf 6.4s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.anim-wave {
+  animation: waterWave 5s linear infinite;
+  will-change: transform;
+}
+
+.anim-droplet {
+  animation: dropletBob 3.4s ease-in-out infinite;
+}
+
+/* Ripple feedback */
+.ripple-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 10%, transparent 10.01%);
+  transform: scale(10);
+  opacity: 0;
+  transition: transform 0.45s, opacity 0.6s;
+  pointer-events: none;
+}
+
+.ripple-btn:active::after {
+  transform: scale(0);
+  opacity: 0.45;
+  transition: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

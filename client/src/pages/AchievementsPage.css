@@ -1,0 +1,51 @@
+.ach-page {
+  background: linear-gradient(180deg, #FFF3CC 0%, #FDE68A 48%, #FDFBF2 100%);
+}
+
+.ach-wave-band::after {
+  background: #FFF3CC;
+}
+
+.ach-banner {
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 24px;
+  background: linear-gradient(135deg, #FFF5D6 0%, #FFE08A 55%, #FBC15E 100%);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  color: var(--green-dark);
+}
+
+.ach-footer-cheer {
+  margin-top: 28px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--green-primary);
+}
+
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.ach-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.ach-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+}
