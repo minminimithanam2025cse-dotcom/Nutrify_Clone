@@ -5,6 +5,8 @@ import {
   User,
   Mail,
   Lock,
+  Eye,
+  EyeOff,
   ArrowRight,
   CheckCircle2,
   SlidersHorizontal,
@@ -36,6 +38,8 @@ export default function RegisterPage() {
     mobile: '',
   });
   const [showMetrics, setShowMetrics] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -60,7 +64,7 @@ export default function RegisterPage() {
 
     setSubmitting(true);
     try {
-      await register({
+      const regResult = await register({
         name: form.name,
         email: form.email,
         password: form.password,
@@ -70,7 +74,11 @@ export default function RegisterPage() {
         weight: Number(form.weight) || 65,
         mobile: form.mobile.trim(),
       });
-      navigate('/dashboard', { replace: true });
+      if (regResult?.createdOnly) {
+        navigate('/login', { replace: true });
+      } else {
+        navigate('/dashboard', { replace: true });
+      }
     } catch (err) {
       setError(err.message || 'Could not complete registration');
     } finally {
@@ -190,14 +198,23 @@ export default function RegisterPage() {
                     <Lock size={16} className="field-icon" />
                     <input
                       id="reg-pass"
-                      type="password"
+                      type={showPassword ? 'text' : 'password'}
                       required
                       minLength={8}
                       placeholder="Min 8 chars"
                       className="field-input has-icon"
+                      style={{ paddingRight: 40 }}
                       value={form.password}
                       onChange={(e) => handleChange('password', e.target.value)}
                     />
+                    <button
+                      type="button"
+                      className="pw-toggle-btn"
+                      aria-label="Toggle password visibility"
+                      onClick={() => setShowPassword((s) => !s)}
+                    >
+                      {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                    </button>
                   </div>
                 </div>
 
@@ -209,14 +226,23 @@ export default function RegisterPage() {
                     <Lock size={16} className="field-icon" />
                     <input
                       id="reg-confirm"
-                      type="password"
+                      type={showConfirmPassword ? 'text' : 'password'}
                       required
                       minLength={8}
                       placeholder="Repeat"
                       className="field-input has-icon"
+                      style={{ paddingRight: 40 }}
                       value={form.confirmPassword}
                       onChange={(e) => handleChange('confirmPassword', e.target.value)}
                     />
+                    <button
+                      type="button"
+                      className="pw-toggle-btn"
+                      aria-label="Toggle confirm password visibility"
+                      onClick={() => setShowConfirmPassword((s) => !s)}
+                    >
+                      {showConfirmPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                    </button>
                   </div>
                 </div>
               </div>

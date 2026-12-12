@@ -1,0 +1,108 @@
+.phb-band {
+  position: relative;
+  background: linear-gradient(125deg, #113C22 0%, #1F683A 58%, #2E7D32 100%);
+  color: #FAF7EE;
+  padding: 32px 0 68px;
+  overflow: hidden;
+  clip-path: ellipse(125% 92% at 50% 6%);
+}
+
+.phb-gold-glow {
+  position: absolute;
+  right: -70px;
+  top: -60px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.phb-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.phb-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.phb-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3.5px solid var(--gold);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  flex-shrink: 0;
+}
+
+.phb-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.phb-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(254, 243, 199, 0.94);
+  color: #144528;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.phb-title {
+  margin-top: 6px;
+  font-size: clamp(1.85rem, 3.3vw, 2.6rem);
+  color: #FFFFFF;
+}
+
+.phb-subtitle {
+  margin-top: 4px;
+  color: rgba(250, 247, 238, 0.85);
+  font-size: 0.94rem;
+}
+
+.phb-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.phb-slogan {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #FEF3C7;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .phb-avatar {
+    width: 58px;
+    height: 58px;
+  }
+  .phb-right {
+    justify-content: flex-start;
+  }
+}

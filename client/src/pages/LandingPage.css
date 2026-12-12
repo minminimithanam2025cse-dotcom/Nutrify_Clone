@@ -1,5 +1,7 @@
 .landing-page-wrap {
-  background: linear-gradient(180deg, #FDFBF2 0%, #FEF3C7 48%, #EBF5EE 100%);
+  position: relative;
+  z-index: 1;
+  background: radial-gradient(circle at 48% 44%, rgba(255, 229, 92, 0.80) 0%, rgba(255, 212, 102, 0.74) 28%, rgba(251, 146, 60, 0.28) 58%, rgba(255, 247, 220, 0.78) 100%);
 }
 
 .landing-hero {
@@ -8,18 +10,7 @@
   background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-primary) 58%, var(--green-mid) 100%);
   color: var(--text-light);
   overflow: hidden;
-}
-
-.landing-hero::after {
-  content: "";
-  position: absolute;
-  left: -4%;
-  right: -4%;
-  bottom: -2px;
-  height: 56px;
-  background: var(--bg-cream);
-  border-top-left-radius: 55% 100%;
-  border-top-right-radius: 45% 100%;
+  clip-path: ellipse(125% 94% at 50% 4%);
 }
 
 .landing-hero-grid {

@@ -17,8 +17,9 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { api, formatNutrifyDate, formatISODate } from '../services/api';
 import PageTransition from '../components/animations/PageTransition';
+import PageHeroBanner from '../components/layout/PageHeroBanner';
 import CalorieRing from '../components/animations/CalorieRing';
-import { WaterDropletGraphic, FreshLeaf } from '../components/animations/BotanicalElements';
+import { WaterDropletGraphic } from '../components/animations/BotanicalElements';
 import { FoodImage } from '../components/FoodImage';
 import { WeeklyCaloriesBarChart } from '../components/charts/NutritionCharts';
 import LogFoodModal from '../components/LogFoodModal';
@@ -118,35 +119,24 @@ export default function DashboardPage() {
   return (
     <PageTransition>
       <div className="page-shell dash-page">
-        {/* Curved Forest-Green Wave Banner */}
-        <section className="wave-hero-band dash-wave-band">
-          <div className="wave-hero-gold-glow" />
-          <FreshLeaf size={56} style={{ position: 'absolute', bottom: 32, left: 16 }} />
-
-          <div className="container wave-hero-content">
-            <div>
-              <h1 className="wave-hero-title">
-                {greeting}, {user?.name?.split(' ')[0] || 'Friend'}!
-              </h1>
-              <p className="wave-hero-sub">Healthy choices today, a happier you tomorrow.</p>
-            </div>
-
-            <div className="dash-hero-right">
-              <div className="dash-date-pill">
-                <Calendar size={15} />
-                {new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
-              </div>
-              <button
-                type="button"
-                className="btn btn-gold ripple-btn"
-                onClick={() => setLogModal({ open: true, mealType: 'Breakfast' })}
-              >
-                <Plus size={16} /> Log Meal
-              </button>
-              <img src="/images/hero-bowl.jpg" alt="Daily nourish bowl" className="dash-hero-bowl" />
-            </div>
+        <PageHeroBanner
+          title={`${greeting}, ${user?.name?.split(' ')[0] || 'Friend'}!`}
+          subtitle="Healthy choices today, a happier you tomorrow."
+          slogan="Healthy Food Is Self-Love"
+          cutoutColor="#FEF7D6"
+        >
+          <div className="dash-date-pill">
+            <Calendar size={15} />
+            {new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
           </div>
-        </section>
+          <button
+            type="button"
+            className="btn btn-gold ripple-btn"
+            onClick={() => setLogModal({ open: true, mealType: 'Breakfast' })}
+          >
+            <Plus size={16} /> Log Meal
+          </button>
+        </PageHeroBanner>
 
         <div className="container page-content-overlap">
           {/* Top Row: Ring + Progress Bars | Water Droplet Card */}

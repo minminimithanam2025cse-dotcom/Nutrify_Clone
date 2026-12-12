@@ -4,7 +4,7 @@ import { Save, Plus, Trash2, CalendarDays, ArrowRight } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import PageTransition from '../components/animations/PageTransition';
-import { FreshLeaf } from '../components/animations/BotanicalElements';
+import PageHeroBanner from '../components/layout/PageHeroBanner';
 import { FoodImage } from '../components/FoodImage';
 import './MealPlannerPage.css';
 
@@ -105,20 +105,16 @@ export default function MealPlannerPage() {
   return (
     <PageTransition>
       <div className="page-shell mp-page">
-        <section className="wave-hero-band mp-wave-band">
-          <div className="wave-hero-gold-glow" />
-          <FreshLeaf size={54} style={{ position: 'absolute', bottom: 30, left: 20 }} />
-
-          <div className="container wave-hero-content">
-            <div>
-              <h1 className="wave-hero-title">Meal Planner</h1>
-              <p className="wave-hero-sub">Plan your meals for a healthier week!</p>
-            </div>
-            <div className="mp-week-pill">
-              <CalendarDays size={16} /> Mon – Sun Schedule
-            </div>
+        <PageHeroBanner
+          title="Meal Planner"
+          subtitle="Plan your meals for a healthier week!"
+          slogan="Plan Well, Live Well"
+          cutoutColor="#FDF6E4"
+        >
+          <div className="mp-week-pill">
+            <CalendarDays size={16} /> Mon – Sun Schedule
           </div>
-        </section>
+        </PageHeroBanner>
 
         <div className="container page-content-overlap">
           <div className="surface-card mp-days-strip">

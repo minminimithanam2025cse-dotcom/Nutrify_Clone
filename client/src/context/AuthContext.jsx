@@ -59,12 +59,14 @@ export function AuthProvider({ children }) {
 
   const register = async (payload) => {
     const res = await api.register(payload);
-    const jwt = res.Token;
-    if (jwt) {
-      localStorage.setItem('nutrify_token', jwt);
-      setToken(jwt);
-      setUser(res.user);
+    if (res.createdOnly || !res.Token) {
+      showToast('Account created! Please sign in to continue.');
+      return { createdOnly: true };
     }
+    const jwt = res.Token;
+    localStorage.setItem('nutrify_token', jwt);
+    setToken(jwt);
+    setUser(res.user);
     showToast('Welcome to Nutrify! Your wellness space is ready.');
     return res.user;
   };

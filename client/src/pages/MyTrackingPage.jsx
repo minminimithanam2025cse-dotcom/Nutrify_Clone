@@ -15,10 +15,10 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { api, formatNutrifyDate, formatISODate } from '../services/api';
 import PageTransition from '../components/animations/PageTransition';
+import PageHeroBanner from '../components/layout/PageHeroBanner';
 import CalorieRing from '../components/animations/CalorieRing';
 import AnimatedCounter from '../components/animations/AnimatedCounter';
 import { NutritionOverviewMultiLineChart } from '../components/charts/NutritionCharts';
-import { FreshLeaf } from '../components/animations/BotanicalElements';
 import { FoodImage, RunnerIllustration } from '../components/FoodImage';
 import LogFoodModal from '../components/LogFoodModal';
 import './MyTrackingPage.css';
@@ -134,48 +134,41 @@ export default function MyTrackingPage() {
   return (
     <PageTransition>
       <div className="page-shell track-page">
-        <section className="wave-hero-band track-wave-band">
-          <div className="wave-hero-gold-glow" />
-          <FreshLeaf size={54} style={{ position: 'absolute', bottom: 30, left: 18 }} />
-
-          <div className="container wave-hero-content">
-            <div>
-              <h1 className="wave-hero-title">My Tracking</h1>
-              <p className="wave-hero-sub">Track your progress, day by day!</p>
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
-              <div className="track-timeframe-pills">
-                {['Week', 'Month', 'Year'].map((tf) => (
-                  <button
-                    key={tf}
-                    type="button"
-                    className={`track-tf-btn ${timeframe === tf ? 'active' : ''}`}
-                    onClick={() => setTimeframe(tf)}
-                  >
-                    {tf}
-                  </button>
-                ))}
-              </div>
-
-              <div className="field-input-wrap">
-                <Calendar size={15} className="field-icon" />
-                <input
-                  type="date"
-                  className="field-input has-icon"
-                  style={{ paddingBlock: 8, borderRadius: 999 }}
-                  value={selectedISO}
-                  onChange={(e) => setSelectedISO(e.target.value)}
-                />
-              </div>
-
-              <button type="button" className="btn btn-gold ripple-btn" onClick={() => setLogOpen(true)}>
-                <Plus size={16} /> Log Food
+        <PageHeroBanner
+          title="My Tracking"
+          subtitle="Track your progress, day by day!"
+          slogan="Small Steps Every Day"
+          cutoutColor="#E3EFE7"
+        >
+          <div className="track-timeframe-pills">
+            {['Week', 'Month', 'Year'].map((tf) => (
+              <button
+                key={tf}
+                type="button"
+                className={`track-tf-btn ${timeframe === tf ? 'active' : ''}`}
+                onClick={() => setTimeframe(tf)}
+              >
+                {tf}
               </button>
-              <RunnerIllustration size={84} />
-            </div>
+            ))}
           </div>
-        </section>
+
+          <div className="field-input-wrap">
+            <Calendar size={15} className="field-icon" />
+            <input
+              type="date"
+              className="field-input has-icon"
+              style={{ paddingBlock: 8, borderRadius: 999 }}
+              value={selectedISO}
+              onChange={(e) => setSelectedISO(e.target.value)}
+            />
+          </div>
+
+          <button type="button" className="btn btn-primary ripple-btn" style={{ background: '#74C638', color: '#144528' }} onClick={() => setLogOpen(true)}>
+            <Plus size={16} /> Log Food
+          </button>
+          <RunnerIllustration size={68} />
+        </PageHeroBanner>
 
         <div className="container page-content-overlap">
           <div className="track-top-grid">

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Save, LogOut, Shield, Bell, Heart, User as UserIcon } from 'lucide-react';
+import { Save, Shield, Bell, Heart, User as UserIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import PageTransition from '../components/animations/PageTransition';
-import { FreshLeaf } from '../components/animations/BotanicalElements';
+import PageHeroBanner from '../components/layout/PageHeroBanner';
 import './ProfilePage.css';
 
 const AVATAR_CHOICES = [
@@ -26,8 +26,7 @@ const DIET_PREFS = [
 ];
 
 export default function ProfilePage() {
-  const { user, setUser, logout, showToast } = useAuth();
-  const navigate = useNavigate();
+  const { user, setUser, showToast } = useAuth();
 
   const [form, setForm] = useState({
     name: '',
@@ -119,34 +118,13 @@ export default function ProfilePage() {
   return (
     <PageTransition>
       <div className="page-shell prof-page">
-        <section className="wave-hero-band prof-wave-band">
-          <div className="wave-hero-gold-glow" />
-          <FreshLeaf size={54} style={{ position: 'absolute', bottom: 32, left: 20 }} />
-
-          <div className="container prof-hero-row" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="prof-identity">
-              <img src={form.avatar} alt={form.name} className="prof-avatar-lg" />
-              <div>
-                <span className="eyebrow eyebrow-gold">{user?.role === 'admin' ? 'Admin' : 'Wellness Member'}</span>
-                <h1 className="wave-hero-title" style={{ marginTop: 6 }}>{form.name || user?.name}</h1>
-                <p className="wave-hero-sub">
-                  {user?.email} · BMI {bmi} · Goal {form.dailyCalorieGoal} kcal
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                logout();
-                navigate('/');
-              }}
-              className="btn btn-gold"
-            >
-              <LogOut size={17} /> Logout
-            </button>
-          </div>
-        </section>
+        <PageHeroBanner
+          title={form.name || user?.name || 'My Profile'}
+          subtitle={`${user?.email || ''} · BMI ${bmi} · Goal ${form.dailyCalorieGoal} kcal`}
+          slogan="Your Health. Our Priority."
+          cutoutColor="#E8F3EC"
+          badge={user?.role === 'admin' ? 'Admin' : 'Wellness Member'}
+        />
 
         <div className="container page-content-overlap">
           <form onSubmit={handleSaveProfile} className="prof-grid">

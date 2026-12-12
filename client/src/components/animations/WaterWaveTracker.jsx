@@ -22,13 +22,13 @@ export default function WaterWaveTracker({ waterMl = 0, goalMl = 2500, onUpdate 
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <span className="eyebrow" style={{ background: 'var(--teal-soft)', color: 'var(--teal)' }}>
+          <span className="eyebrow eyebrow-sky">
             <Droplets size={13} /> Hydration
           </span>
           <h3 style={{ marginTop: 10, fontSize: '1.3rem' }}>Water Intake</h3>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <div className="font-display tabular-nums" style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--teal)' }}>
+          <div className="font-display tabular-nums" style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--sky)' }}>
             <AnimatedCounter value={waterMl} suffix=" ml" />
           </div>
           <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Goal: {goalMl} ml</div>
@@ -88,7 +88,7 @@ export default function WaterWaveTracker({ waterMl = 0, goalMl = 2500, onUpdate 
             backdropFilter: 'blur(6px)',
             fontWeight: 700,
             fontSize: '0.9rem',
-            color: 'var(--bg-emerald)',
+            color: 'var(--green-dark)',
           }}
         >
           {Math.round(pct)}% hydrated
@@ -107,7 +107,7 @@ export default function WaterWaveTracker({ waterMl = 0, goalMl = 2500, onUpdate 
         <button
           type="button"
           className="btn btn-primary ripple-btn"
-          style={{ flex: 1.5, padding: '10px 14px', background: 'var(--teal)' }}
+          style={{ flex: 1.5, padding: '10px 14px', background: 'var(--sky)' }}
           onClick={() => onUpdate(waterMl + 250)}
         >
           <Plus size={16} /> Add Glass

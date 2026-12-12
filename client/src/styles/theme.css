@@ -56,14 +56,11 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background-color: var(--bg-cream);
+  background-color: transparent;
   color: var(--text-main);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  background-image:
-    radial-gradient(circle at 8% 12%, rgba(251, 191, 36, 0.12), transparent 32%),
-    radial-gradient(circle at 92% 24%, rgba(116, 198, 56, 0.09), transparent 36%);
 }
 
 h1, h2, h3, h4, .font-display {
@@ -92,6 +89,8 @@ img { max-width: 100%; display: block; }
   padding-top: 70px;
   padding-bottom: 84px;
   min-height: 100vh;
+  position: relative;
+  z-index: 1;
 }
 
 /* Signature Curved Forest-Green Wave Header */
@@ -155,7 +154,9 @@ img { max-width: 100%; display: block; }
 
 /* Cards */
 .surface-card {
-  background: var(--bg-white);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);

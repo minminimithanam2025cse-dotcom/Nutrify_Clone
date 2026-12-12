@@ -829,17 +829,51 @@ export const CURATED_FOODS = [
   },
 ];
 
+const KEYWORD_FALLBACKS = [
+  ['apple', wm('Red_Apple.jpg')],
+  ['banana', wm('Bananas.jpg')],
+  ['blueberr', wm('Blueberries.jpg')],
+  ['avocado', wm('Avocado_with_cross_section_edit.jpg')],
+  ['broccoli', wm('Broccoli_and_cross_section_edit.jpg')],
+  ['strawberr', wm('Strawberries.jpg')],
+  ['mango', wm('Mango_fruits.JPG')],
+  ['pomegranate', wm('Pomegranate_fruit_-_whole_and_piece_with_arils.jpg')],
+  ['oat', wm('Oatmeal_with_Berries.jpg')],
+  ['quinoa', wm('Quinoa_Salad_(140491457).jpeg')],
+  ['salad', wm('Greek_Salad.jpg')],
+  ['spinach', wm('Spinach_leaves.jpg')],
+  ['sweet potato', wm('Sweet_potato_(red).jpg')],
+  ['rice', wm('Brown_rice.jpg')],
+  ['chickpea', wm('Chickpea.jpg')],
+  ['almond', wm('Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg')],
+  ['walnut', wm('Walnuts_-_whole_and_open_with_halved_kernel.jpg')],
+  ['pistachio', wm('PistachGrp_001_LR.jpg')],
+  ['yogurt', wm('Plain_Yogurt.jpg')],
+  ['curd', wm('Plain_Yogurt.jpg')],
+  ['milk', wm('Milk_glass.jpg')],
+  ['paneer', wm('Panir_Paneer_Indian_cheese_fresh.jpg')],
+  ['carrot', wm('Carrots_of_many_colors.jpg')],
+  ['tomato', wm('Bright_red_tomato_and_cross_section02.jpg')],
+  ['matcha', wm('Matcha_Scoop.jpg')],
+  ['chicken', wm('Grilled_chicken_with_mashed_potato_and_spinach.jpg')],
+  ['egg', wm('Boiled_eggs,_increasing_in_boiling_time_from_left_to_right.jpg')],
+  ['salmon', '/images/food-salmon-quinoa.jpg'],
+  ['smoothie', '/images/food-berry-smoothie.jpg'],
+  ['papaya', '/images/register-wellness.jpg'],
+  ['orange', '/images/login-botanical.jpg'],
+];
+
 export function enrichFood(food) {
   if (!food) return null;
-  const match = CURATED_FOODS.find(
-    (c) => c.name.toLowerCase() === (food.name || '').toLowerCase()
-  );
-  const safeImage = food.image || match?.image || '/images/hero-bowl.jpg';
+  const lowerName = (food.name || '').toLowerCase();
+  const match = CURATED_FOODS.find((c) => c.name.toLowerCase() === lowerName);
+  const keywordHit = KEYWORD_FALLBACKS.find(([kw]) => lowerName.includes(kw));
+  const safeImage = food.image || match?.image || keywordHit?.[1] || '/images/hero-bowl.jpg';
   return {
     ...match,
     ...food,
     image: safeImage,
-    fallbackImage: match?.fallbackImage || '/images/hero-bowl.jpg',
+    fallbackImage: keywordHit?.[1] || match?.fallbackImage || '/images/hero-bowl.jpg',
     description:
       food.description ||
       match?.description ||

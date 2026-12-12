@@ -3,12 +3,12 @@ import { Sparkles, TrendingUp, Award, Flame } from 'lucide-react';
 import { api, formatNutrifyDate } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import PageTransition from '../components/animations/PageTransition';
+import PageHeroBanner from '../components/layout/PageHeroBanner';
 import AnimatedCounter from '../components/animations/AnimatedCounter';
 import {
   WeeklyCaloriesBarChart,
   MacroDoughnutChart,
 } from '../components/charts/NutritionCharts';
-import { FreshLeaf } from '../components/animations/BotanicalElements';
 import { FoodImage } from '../components/FoodImage';
 import './NutritionInsightsPage.css';
 
@@ -99,16 +99,12 @@ export default function NutritionInsightsPage() {
   return (
     <PageTransition>
       <div className="page-shell ins-page">
-        <section className="wave-hero-band ins-wave-band">
-          <div className="wave-hero-gold-glow" />
-          <FreshLeaf size={52} style={{ position: 'absolute', bottom: 32, left: 22 }} />
-          <div className="container wave-hero-content">
-            <div>
-              <h1 className="wave-hero-title">Nutrition Insights</h1>
-              <p className="wave-hero-sub">Daily calorie trends, macro ratios, and personalized wellness analytics.</p>
-            </div>
-          </div>
-        </section>
+        <PageHeroBanner
+          title="Nutrition Insights"
+          subtitle="Discover trends. Make better choices."
+          slogan="Insights That Fuel You"
+          cutoutColor="#EBF6EC"
+        />
 
         <div className="container page-content-overlap">
           <div className="ins-kpi-grid">

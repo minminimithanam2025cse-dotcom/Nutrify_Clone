@@ -1,5 +1,5 @@
 .ach-page {
-  background: linear-gradient(180deg, #FFF3CC 0%, #FDE68A 48%, #FDFBF2 100%);
+  background: radial-gradient(circle at 48% 44%, rgba(255, 229, 92, 0.80) 0%, rgba(255, 212, 102, 0.74) 28%, rgba(251, 146, 60, 0.28) 58%, rgba(255, 247, 220, 0.78) 100%);
 }
 
 .ach-wave-band::after {

@@ -16,9 +16,9 @@ import {
 import { api, formatISODate } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import PageTransition from '../components/animations/PageTransition';
+import PageHeroBanner from '../components/layout/PageHeroBanner';
 import { FoodImage } from '../components/FoodImage';
 import { MacroDoughnutChart } from '../components/charts/NutritionCharts';
-import { FreshLeaf } from '../components/animations/BotanicalElements';
 import './FoodDetailPage.css';
 
 // Standard FDA-style 2000 kcal Daily Values for all 13 foodSchema.js nutrients
@@ -154,27 +154,17 @@ export default function FoodDetailPage() {
   return (
     <PageTransition>
       <div className="page-shell fd-page">
-        <section className="wave-hero-band fd-wave-band">
-          <div className="wave-hero-gold-glow" />
-          <FreshLeaf size={54} style={{ position: 'absolute', bottom: 32, right: 24 }} />
-          <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-            <Link to="/foods" className="fd-back-link">
-              <ArrowLeft size={16} /> Back to Food Gallery
-            </Link>
-            <h1 className="wave-hero-title">{food.name}</h1>
-            <p className="wave-hero-sub">{food.description}</p>
-            <div className="fd-meta-pills">
-              <span className="eyebrow eyebrow-gold">{food.category}</span>
-              <span className="eyebrow">{food.foodType}</span>
-              <span className="eyebrow eyebrow-sky">
-                <Scale size={13} /> {scale(food.servingSize)} {food.servingUnit}
-              </span>
-              <span className="eyebrow">
-                <Clock size={13} /> {food.prepTime || 10} min
-              </span>
-            </div>
-          </div>
-        </section>
+        <PageHeroBanner
+          title={food.name}
+          subtitle={food.description}
+          slogan="Know What Nourishes You"
+          cutoutColor="#EAF4EC"
+          badge={`${food.category} · ${food.foodType}`}
+        >
+          <Link to="/foods" className="btn btn-outline" style={{ color: '#FAF7EE', borderColor: 'rgba(255,255,255,0.4)', padding: '9px 16px', fontSize: '0.84rem' }}>
+            <ArrowLeft size={15} /> Gallery
+          </Link>
+        </PageHeroBanner>
 
         <div className="container page-content-overlap">
           {/* Top Row: Photo + Log Action | Deep Nutrient Analysis */}

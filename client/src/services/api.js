@@ -5,11 +5,23 @@ import { CURATED_FOODS, enrichFood } from '../data/curatedFoods';
 // API CONFIGURATION
 // ==========================================
 
-const BACKEND_URL = (
-  import.meta.env.VITE_API_URL || 'http://localhost:3000'
-).replace(/\/+$/, '');
+const ENV_BACKEND_URL = (import.meta.env.VITE_API_URL || '')
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/api$/i, '');
 
-const API_BASE_URL = `${BACKEND_URL}/api`;
+const isLocalhost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1');
+
+const API_BASE_URL = ENV_BACKEND_URL
+  ? `${ENV_BACKEND_URL}/api`
+  : import.meta.env.DEV
+    ? '/api'
+    : isLocalhost
+      ? 'http://localhost:3000/api'
+      : '/api';
 
 // ==========================================
 // AUTH TOKEN
@@ -89,13 +101,15 @@ export function writeUserMeta(userId, patch) {
 
 async function rawRequest(path, options = {}) {
   const token = getToken();
+  const isAuthPublicEndpoint =
+    path.startsWith('/users/login') || path.startsWith('/users/register');
 
   const headers = {
     'Content-Type': 'application/json',
     ...(options.headers || {}),
   };
 
-  if (token) {
+  if (token && !isAuthPublicEndpoint) {
     headers.Authorization = `Bearer ${token}`;
   }
 
@@ -123,9 +137,11 @@ async function rawRequest(path, options = {}) {
   }
 
   if (!res.ok) {
-    const err = new Error(
-      data?.message || `Request failed (${res.status})`
-    );
+    let msg = data?.message || `Request failed (${res.status})`;
+    if (msg.includes('E11000')) {
+      msg = 'An account with this email or mobile number already exists.';
+    }
+    const err = new Error(msg);
 
     err.status = res.status;
     err.data = data;
@@ -149,20 +165,21 @@ export const api = {
   async login({ email, password }) {
     const res = await rawRequest('/users/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email: email.trim(), password }),
     });
 
-    if (!res?.Token) {
+    const token = res?.Token || res?.token;
+    if (!token) {
       throw new Error(res?.message || 'Login failed');
     }
 
-    const decoded = decodeJwt(res.Token);
+    const decoded = decodeJwt(token);
     const meta = readUserMeta(decoded?.id);
 
     const user = {
       id: decoded?.id,
       _id: decoded?.id,
-      email: decoded?.email || email,
+      email: decoded?.email || email.trim(),
       role: decoded?.role || 'user',
       name: meta.name || (decoded?.email || email).split('@')[0],
       age: meta.age ?? 25,
@@ -186,16 +203,18 @@ export const api = {
       },
     };
 
-    return { Token: res.Token, user };
+    return { Token: token, user };
   },
 
   async register(payload) {
     const body = {
-      name: payload.name,
-      email: payload.email,
+      name: payload.name.trim(),
+      email: payload.email.trim(),
       password: payload.password,
       age: Number(payload.age) || 25,
-      mobile: payload.mobile || String(Date.now()).slice(-10),
+      mobile:
+        payload.mobile?.trim() ||
+        `9${String(Date.now()).slice(-7)}${String(Math.floor(10 + Math.random() * 90))}`,
       height: Number(payload.height) || 170,
       weight: Number(payload.weight) || 65,
       role: payload.role === 'admin' ? 'admin' : 'user',
@@ -206,30 +225,35 @@ export const api = {
       body: JSON.stringify(body),
     });
 
-    const loginRes = await this.login({
-      email: payload.email,
-      password: payload.password,
-    });
+    try {
+      const loginRes = await this.login({
+        email: body.email,
+        password: body.password,
+      });
 
-    writeUserMeta(loginRes.user.id, {
-      name: body.name,
-      age: body.age,
-      mobile: body.mobile,
-      height: body.height,
-      weight: body.weight,
-    });
-
-    return {
-      Token: loginRes.Token,
-      user: {
-        ...loginRes.user,
+      writeUserMeta(loginRes.user.id, {
         name: body.name,
         age: body.age,
         mobile: body.mobile,
         height: body.height,
         weight: body.weight,
-      },
-    };
+      });
+
+      return {
+        Token: loginRes.Token,
+        user: {
+          ...loginRes.user,
+          name: body.name,
+          age: body.age,
+          mobile: body.mobile,
+          height: body.height,
+          weight: body.weight,
+        },
+      };
+    } catch {
+      // Registration succeeded on backend; let caller redirect gracefully to Login if auto-login was rate-limited
+      return { Token: null, user: null, createdOnly: true };
+    }
   },
 
   // ========================================

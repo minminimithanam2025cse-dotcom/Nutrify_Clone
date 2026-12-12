@@ -1,5 +1,5 @@
 .prof-page {
-  background: linear-gradient(180deg, #E8F3EC 0%, #FDF8E7 100%);
+  background: radial-gradient(circle at 48% 44%, rgba(255, 229, 92, 0.80) 0%, rgba(255, 212, 102, 0.74) 28%, rgba(251, 146, 60, 0.28) 58%, rgba(255, 247, 220, 0.78) 100%);
 }
 
 .prof-wave-band::after {

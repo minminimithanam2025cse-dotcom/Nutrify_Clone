@@ -86,8 +86,8 @@ export default function CalorieRing({
             fontSize: '0.75rem',
             padding: '3px 10px',
             borderRadius: 999,
-            background: dark ? 'rgba(244, 201, 93, 0.16)' : 'var(--sage-pale)',
-            color: dark ? '#F4C95D' : 'var(--sage)',
+            background: dark ? 'rgba(244, 201, 93, 0.16)' : 'var(--green-pale)',
+            color: dark ? '#F4C95D' : 'var(--green-primary)',
             fontWeight: 700,
           }}
         >

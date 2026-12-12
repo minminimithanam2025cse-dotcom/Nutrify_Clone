@@ -5,6 +5,7 @@ import { Search, Heart, Flame, Plus, BarChart2, X, Smile } from 'lucide-react';
 import { api, formatISODate } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import PageTransition from '../components/animations/PageTransition';
+import PageHeroBanner from '../components/layout/PageHeroBanner';
 import { FoodImage } from '../components/FoodImage';
 import {
   FreshLeaf,
@@ -121,16 +122,12 @@ export default function FoodGalleryPage() {
   return (
     <PageTransition>
       <div className="page-shell gallery-page-wrap">
-        <div className="container">
-        {/* Clean Light Header matching Mockup */}
-        <div className="gallery-top-strip">
-          <div>
-            <h1 className="gallery-title-xl">Food Gallery</h1>
-            <p className="gallery-sub-text">
-              Explore {foods.length}+ healthy & delicious whole foods with full nutrient analysis.
-            </p>
-          </div>
-
+        <PageHeroBanner
+          title="Food Gallery"
+          subtitle={`Explore ${foods.length}+ healthy & delicious whole foods with full nutrient analysis.`}
+          slogan="Good Food, Good Mood"
+          cutoutColor="#FFF7EC"
+        >
           <div className="gallery-search-box">
             <div className="field-input-wrap">
               <Search size={17} className="field-icon" />
@@ -144,7 +141,9 @@ export default function FoodGalleryPage() {
               />
             </div>
           </div>
-        </div>
+        </PageHeroBanner>
+
+        <div className="container page-content-overlap">
 
         {/* Filter Bar */}
         <div className="surface-card gallery-filter-bar">

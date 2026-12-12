@@ -5,8 +5,8 @@ import { Award, Flame, Droplets, Heart, CalendarDays, Sparkles, Lock, CheckCircl
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import PageTransition from '../components/animations/PageTransition';
+import PageHeroBanner from '../components/layout/PageHeroBanner';
 import AnimatedCounter from '../components/animations/AnimatedCounter';
-import { FreshLeaf } from '../components/animations/BotanicalElements';
 import './AchievementsPage.css';
 
 export default function AchievementsPage() {
@@ -66,19 +66,21 @@ export default function AchievementsPage() {
   return (
     <PageTransition>
       <div className="page-shell ach-page">
-        <section className="wave-hero-band ach-wave-band">
-          <div className="wave-hero-gold-glow" />
-          <FreshLeaf size={54} style={{ position: 'absolute', bottom: 30, left: 20 }} />
-          <div className="container wave-hero-content">
-            <div>
-              <h1 className="wave-hero-title">Achievements</h1>
-              <p className="wave-hero-sub">Celebrate daily streaks, weekly goals, and nutrition milestones.</p>
-            </div>
-            <button type="button" onClick={celebrate} className="btn btn-gold">
-              <Sparkles size={16} /> Celebrate Progress
-            </button>
-          </div>
-        </section>
+        <PageHeroBanner
+          title="Achievements"
+          subtitle="Your journey, your rewards! Celebrate daily streaks & nutrition milestones."
+          slogan="You’re Doing Great!"
+          cutoutColor="#FFF3CC"
+        >
+          <button
+            type="button"
+            onClick={celebrate}
+            className="btn btn-primary"
+            style={{ background: '#74C638', color: '#144528' }}
+          >
+            <Sparkles size={16} /> Celebrate
+          </button>
+        </PageHeroBanner>
 
         <div className="container page-content-overlap">
           <div className="ach-banner">

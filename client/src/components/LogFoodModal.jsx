@@ -128,8 +128,8 @@ export default function LogFoodModal({ open, onClose, onLogged, defaultMealType 
                         gap: 12,
                         padding: 10,
                         borderRadius: 16,
-                        border: isSel ? '2px solid var(--bg-emerald)' : '1px solid var(--border-subtle)',
-                        background: isSel ? 'var(--sage-pale)' : '#fff',
+                        border: isSel ? '2px solid var(--green-primary)' : '1px solid var(--border-subtle)',
+                        background: isSel ? 'var(--green-pale)' : '#fff',
                         textAlign: 'left',
                       }}
                     >
@@ -154,7 +154,7 @@ export default function LogFoodModal({ open, onClose, onLogged, defaultMealType 
                           gap: 4,
                           fontWeight: 700,
                           fontSize: '0.82rem',
-                          color: 'var(--bg-emerald)',
+                          color: 'var(--green-dark)',
                         }}
                       >
                         <Flame size={14} color="#E07A5F" /> {food.calories} kcal
